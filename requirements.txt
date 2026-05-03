@@ -74,7 +74,7 @@ orjson==3.11.8
 packaging==26.0
 pandas==2.3.3
 peewee==4.0.3
-pillow==12.1.1
+pillow==12.2.0
 platformdirs==4.9.4
 propcache==0.4.1
 protobuf==6.33.6
