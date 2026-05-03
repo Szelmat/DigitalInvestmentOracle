@@ -1,0 +1,75 @@
+@startuml Digital Investment Oracle Usage Flow
+skinparam ConditionEndStyle hline
+
+start
+
+:User Opens Application;
+note right: Streamlit Web Interface
+
+:Configure Sidebar Settings;
+note right
+  - Enter Stock Ticker (e.g., NVDA, AAPL)
+  - Select Time Period
+  - Enter API Keys
+end note
+
+repeat
+  :Lookup & Store Ticker Data;
+
+  :Fetch Company Information;
+  note right
+    Using yfinance:
+    - Company name & price
+    - Moving averages
+    - Historical data
+  end note
+
+  :Display Ticker Info;
+
+  :Show Price Chart;
+  note right
+    Configurable timeframes:
+    - 7d, 1mo, 1y
+  end note
+
+  :User Clicks "Analyze" Button;
+
+  fork
+    :Fetch Financial Headlines;
+    note right
+      FinnHub API:
+      - 2 headlines per day
+    end note
+  fork again
+    :Initialize Ollama LLM;
+    note right: Local llama3 instance
+  end fork
+
+  :Run Multi-Agent Analysis Pipeline;
+
+  fork
+    :Macro Agent;
+  fork again
+    :Technical Agent;
+  fork again
+    :Financial Agent;
+  fork again
+    :Sentiment Agent;
+    note right: FinBERT Scoring
+  end fork
+
+  :Manager Agent;
+  note right: Synthesize & Decide
+
+  :Display Results;
+  note right: (BUY / HOLD / SELL)
+
+  :User Reviews Recommendation;
+
+backward:Clear Session;
+repeat while (Satisfied with Analysis?) is (No) not (Yes)
+
+:Save or Export Results;
+stop
+
+@enduml
